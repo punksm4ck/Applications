@@ -1,0 +1,17 @@
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Environment and Backups
+*.backup
+*.bak
+*.log
+.env
+.venv
+env/
+venv/
+
+# System files
+.DS_Store
+Thumbs.db
