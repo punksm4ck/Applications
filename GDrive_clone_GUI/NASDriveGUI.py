@@ -33,7 +33,7 @@ class SingularityDrive(QMainWindow):
             "My Drive": "/home/tsann/WD_HDD",
             "Computers": "/home/tsann/NAS_S_Drive",
             "Shared with me": "/home/tsann/NAS_S_Drive/Shared",
-            "Recent": "/home/tsann/Scripts/Singularity",
+            "Recent": "C:/Users/tsann/Scripts/Singularity",
             "Starred": "/home/tsann/WD_HDD/Favorites",
             "Trash": "/home/tsann/WD_HDD/$RECYCLE.BIN",
             "Storage": "/home/tsann/WD_HDD"
@@ -206,3 +206,4 @@ if __name__ == "__main__":
     window = SingularityDrive()
     window.show()
     sys.exit(app.exec())
+

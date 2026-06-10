@@ -1,3 +1,4 @@
+import sys
 #!/usr/bin/env python3
 import tkinter as tk
 import subprocess
@@ -23,19 +24,19 @@ class MasterLauncher:
                 print(f"Icon Load Error: {e}")
 
         self.apps = [
-            ("CSS Server Browser", "/home/tsann/Scripts/css_server_browser.py"),
-            ("CSS Server Browser V2", "/home/tsann/Scripts/css_server_browser2.py"),
-            ("Storage GUI", "/home/tsann/Scripts/storage_gui.py"),
-            ("TubeMaster Pro", "/home/tsann/Scripts/tubemaster_pro.py"),
-            ("NAS Drive GUI", "/home/tsann/Scripts/GDrive_clone_GUI/NASDriveGUI.py"),
-            ("Scrape GUI", "/home/tsann/Scripts/scrape_gui.py"),
-            ("Network GUI", "/home/tsann/Scripts/network_gui.py"),
-            ("Osiris RGB Controller", "/home/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/controller.py"),
-            ("Ubuntu Process Monitor", "/home/tsann/Scripts/ubuntu_process_monitor.py"),
-            ("System Monitor", "/home/tsann/Scripts/system_monitor.py"),
-            ("MohuanLED Dashboard", "/home/tsann/Scripts/mohuan_led_dashboard.py"),
-            ("AI Water Tracker", "/home/tsann/Scripts/ai_water_tracker.py"),
-            ("PyFixer", "/home/tsann/Scripts/pyfixer.py")
+            ("CSS Server Browser", "C:/Users/tsann/Scripts/css_server_browser.py"),
+            ("CSS Server Browser V2", "C:/Users/tsann/Scripts/css_server_browser2.py"),
+            ("Storage GUI", "C:/Users/tsann/Scripts/storage_gui.py"),
+            ("TubeMaster Pro", "C:/Users/tsann/Scripts/tubemaster_pro.py"),
+            ("NAS Drive GUI", "C:/Users/tsann/Scripts/GDrive_clone_GUI/NASDriveGUI.py"),
+            ("Scrape GUI", "C:/Users/tsann/Scripts/scrape_gui.py"),
+            ("Network GUI", "C:/Users/tsann/Scripts/network_gui.py"),
+            ("Osiris RGB Controller", "C:/Users/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/controller.py"),
+            ("Ubuntu Process Monitor", "C:/Users/tsann/Scripts/ubuntu_process_monitor.py"),
+            ("System Monitor", "C:/Users/tsann/Scripts/system_monitor.py"),
+            ("MohuanLED Dashboard", "C:/Users/tsann/Scripts/mohuan_led_dashboard.py"),
+            ("AI Water Tracker", "C:/Users/tsann/Scripts/ai_water_tracker.py"),
+            ("PyFixer", "C:/Users/tsann/Scripts/pyfixer.py")
         ]
         
         self.build_ui()
@@ -86,7 +87,7 @@ Categories=Utility;
 
     def launch(self, path):
         if os.path.exists(path):
-            subprocess.Popen(['python3', path])
+            subprocess.Popen([sys.executable, path])
         else:
             print(f"Execution Error: Target missing at {path}")
 
@@ -94,3 +95,4 @@ if __name__ == "__main__":
     root = tk.Tk()
     app = MasterLauncher(root)
     root.mainloop()
+

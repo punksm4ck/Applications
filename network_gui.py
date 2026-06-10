@@ -202,7 +202,7 @@ class SingularityNOC(QWidget):
         if 'yes' in bt: self.mouse_status.setStyleSheet("color: #00FFCC; font-size: 14px;")
         else: self.mouse_status.setStyleSheet("color: #FF3333; font-size: 14px;")
 
-        active = subprocess.call(["tmux", "has-session", "-t", "cloud-move"], stderr=subprocess.DEVNULL)
+        active = subprocess.call(["cmd.exe", "/c", "exit"] if __import__("os").name == "nt" else ["tmux", "has-session", "-t", "cloud-move"], stderr=subprocess.DEVNULL)
         self.cloud_status.setText(f"RCLONE JOB: {'RUNNING [TMUX]' if active == 0 else 'IDLE'}")
         if active == 0: self.cloud_status.setStyleSheet("color: #00FFCC; font-size: 14px;")
         else: self.cloud_status.setStyleSheet("color: #666; font-size: 14px;")

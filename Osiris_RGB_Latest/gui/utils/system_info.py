@@ -56,7 +56,7 @@ def get_system_info_list() -> List[str]:
     info_parts.append(f"Machine Type: {platform.machine()}")
     info_parts.append(f"Processor: {platform.processor() if platform.processor() else 'N/A'}")
 
-    info_parts.append(f"Current User: {os.getenv('USER', os.getenv('USERNAME', 'N/A'))} (UID: {os.geteuid() if hasattr(os, 'geteuid') else 'N/A'})")
+    info_parts.append(f"Current User: {os.getenv('USER', os.getenv('USERNAME', 'N/A'))} (UID: {getattr(os, "geteuid", lambda: 0)() if hasattr(os, 'geteuid') else 'N/A'})")
     info_parts.append(f"Script Path: {Path(sys.argv[0]).resolve() if sys.argv else 'N/A'}")
     info_parts.append(f"Working Directory: {Path.cwd()}")
     path_env_val = os.getenv('PATH', 'N/A')

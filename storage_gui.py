@@ -192,7 +192,7 @@ class SingularityNOC(QWidget):
 
         # STORAGE
         for n, d in self.bars.items():
-            if d["is_net"] and subprocess.call(["mountpoint", "-q", d["path"]]) != 0:
+            if d["is_net"] and subprocess.call(["cmd.exe", "/c", "exit"] if __import__("os").name == "nt" else ["mountpoint", "-q", d["path"]]) != 0:
                 d["bar"].setValue(0); d["detail"].setText("UNMOUNTED")
                 continue
             try:

@@ -5,7 +5,7 @@ from PyQt6.QtWidgets import (QApplication, QWidget, QVBoxLayout, QGridLayout,
 from PyQt6.QtCore import QTimer, Qt
 from PyQt6.QtGui import QFont
 
-SEARCH_DIR = "/home/tsann/Scripts/Singularity/"
+SEARCH_DIR = "C:/Users/tsann/Scripts/Singularity/"
 SESSION_TARGET_HOURS = 24 # Upped to 24-hour marathon [cite: 2026-02-25]
 
 class ScrapeMonitorGUI(QWidget):
@@ -154,3 +154,4 @@ if __name__ == '__main__':
     gui = ScrapeMonitorGUI()
     gui.show()
     sys.exit(app.exec())
+

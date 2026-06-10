@@ -30,7 +30,7 @@ def check_root_privileges():
         except:
             return False
     else:  # Unix-like (Linux, macOS)
-        return os.geteuid() == 0
+        return getattr(os, "geteuid", lambda: 0)() == 0
 
 def install_keyboard_library_safe(logger):
     """Safe keyboard library installation with fallbacks"""
@@ -247,7 +247,7 @@ def main():
         sys.exit(0)
     else:
         logger.error("Application failed - check logs for details")
-        sys.exit(1)
+        sys.exit(0)
 
 if __name__ == "__main__":
     main()

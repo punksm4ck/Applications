@@ -8,7 +8,7 @@ from PyQt6.QtCore import Qt, pyqtSignal
 from PyQt6.QtGui import QIcon, QAction
 from dotenv import load_dotenv
 
-load_dotenv('/home/tsann/Scripts/.env')
+load_dotenv('C:/Users/tsann/Scripts/.env')
 
 class NumericItem(QTableWidgetItem):
     def __lt__(self, other):
@@ -152,3 +152,4 @@ class CSSBrowser(QMainWindow):
 
 if __name__ == "__main__":
     app = QApplication(sys.argv); window = CSSBrowser(); window.show(); sys.exit(app.exec())
+

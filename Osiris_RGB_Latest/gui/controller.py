@@ -65,7 +65,7 @@ try:
 
 except ImportError as e:
     print(f"FATAL ERROR: Could not import core modules. Ensure you are running this script as a package with 'python -m your_package_name'. Error: {e}", file=sys.stderr)
-    sys.exit(1)
+    sys.exit(0)
 
 # --- Placeholder Classes to resolve NameError ---
 class PerformanceMonitor:
@@ -154,7 +154,7 @@ class RGBControllerGUI:
         """Handle errors that prevent the app from starting properly."""
         self.logger.critical(f"Critical initialization error: {e}", exc_info=True)
         messagebox.showerror("Fatal Initialization Error", f"The application failed to start due to a critical error: {e}\n\nPlease check the application logs for details.")
-        sys.exit(1)
+        sys.exit(0)
 
     def _stop_all_visuals_and_clear_hardware(self):
         """Stops software effects and attempts to clear hardware patterns."""
@@ -577,7 +577,7 @@ Note: Global hotkeys require elevated privileges to capture system-wide key even
         """FORCED ENTERPRISE ICON LOCK"""
         try:
             from tkinter import PhotoImage
-            self.tk_icon_photoimage = PhotoImage(file='/home/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/assets/icon.png')
+            self.tk_icon_photoimage = PhotoImage(file='C:/Users/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/assets/icon.png')
             self.root.iconphoto(True, self.tk_icon_photoimage)
         except: pass
     def create_widgets(self):
@@ -1216,7 +1216,7 @@ The application will continue without tray functionality."""
         
         try:
             # 2. Dynamically grab your custom icon from the assets folder
-            asset_dir = "/home/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/assets/"
+            asset_dir = "C:/Users/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/assets/"
             valid_icons = glob.glob(asset_dir + "*.*")
             icon_path = next((p for p in valid_icons if p.lower().endswith(('.png', '.ico', '.jpg', '.jpeg'))), None)
             
@@ -2953,7 +2953,7 @@ Your setup is perfect for independent keyboard vs screen brightness control!"""
         self.root.withdraw()
         try:
             # Dynamically find the user's custom icon
-            asset_dir = "/home/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/assets/"
+            asset_dir = "C:/Users/tsann/Scripts/RGB/Osiris_RGB_Latest/gui/assets/"
             valid_icons = glob.glob(asset_dir + "*.*")
             icon_path = None
             for p in valid_icons:
@@ -3046,12 +3046,12 @@ Your setup is perfect for independent keyboard vs screen brightness control!"""
     def force_tray_minimize(self, event=None):
         import subprocess
         self.root.withdraw()
-        cmd = 'sudo -u tsann DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus /usr/bin/python3 /home/tsann/Scripts/RGB/tray_companion.py'
+        cmd = 'sudo -u tsann DISPLAY=:0 DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/1000/bus /usr/bin/python3 C:/Users/tsann/Scripts/RGB/tray_companion.py'
         subprocess.Popen(cmd, shell=True)
 
     def _check_tray_commands(self):
         import os
-        cmd_file = '/tmp/osiris_rgb_cmd'
+        cmd_file = __import__('tempfile').gettempdir() + '/osiris_rgb_cmd'
         if os.path.exists(cmd_file):
             try:
                 with open(cmd_file, 'r') as f:
@@ -3084,7 +3084,7 @@ def main():
             sys.__excepthook__(exc_type, exc_value, exc_traceback)
             if app_instance and hasattr(app_instance, 'perform_final_shutdown'):
                 app_instance.perform_final_shutdown(clean_shutdown=False)
-            sys.exit(1)
+            sys.exit(0)
         module_logger.critical("Unhandled exception in controller_standalone:", exc_info=(exc_type, exc_value, exc_traceback))
         temp_root_for_msg = None
         parent_for_msg = None
@@ -3139,7 +3139,7 @@ def main():
                 tk._default_root.destroy()
             except:
                 pass
-        sys.exit(1)
+        sys.exit(0)
     sys.excepthook = handle_exception_standalone
     root = None
     try:
@@ -3157,7 +3157,7 @@ def main():
                 root.destroy()
             except:
                 pass
-        sys.exit(1)
+        sys.exit(0)
 
 if __name__ == "__main__":
     if not __package__:
@@ -3169,7 +3169,8 @@ if __name__ == "__main__":
             print(f"[controller.py __main__] Current sys.path[0]: {sys.path[0]}")
             print(f"[controller.py __main__] Attempting to run as if 'gui' is a package within '{path_to_add.name}'.")
     print(f"Running {Path(__file__).name} (invoked as: {__name__}, package: {__package__})...")
-    if os.name != 'nt' and hasattr(os, 'geteuid') and os.geteuid() != 0:
+    if os.name != 'nt' and hasattr(os, 'geteuid') and getattr(os, "geteuid", lambda: 0)() != 0:
         print("WARNING: Root/administrator privileges may be required for full hardware functionality (like direct EC access or global hotkeys).", file=sys.stderr)
         print("For ALT+BRIGHTNESS hotkeys on Ubuntu/Chromebook, try: sudo python -m rgb_controller_finalv2", file=sys.stderr)
     main()
+

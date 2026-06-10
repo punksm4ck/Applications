@@ -18,7 +18,7 @@ class TubeMasterPro(QWidget):
         self.previews = []
         self.active_process = None
         self.cookie_source = "chrome"
-        self.dest_local = "/home/tsann/Scripts/Singularity"
+        self.dest_local = "C:/Users/tsann/Scripts/Singularity"
         self.dest_nas = "/mnt/NAS_S_Drive/Sets"
         
         self.initUI()
@@ -204,3 +204,4 @@ if __name__ == '__main__':
     gui = TubeMasterPro()
     gui.show()
     sys.exit(app.exec())
+
